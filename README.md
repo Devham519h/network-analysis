@@ -2,7 +2,7 @@
 
 A packet sniffer and port scan detector in Python, built with Scapy and run in Docker. I built it in stages, from printing packet summaries to detecting a scan, and checked the captured data in Wireshark.
 
-Network captures should only be done in a controlled environment, like a Docker container.
+Network captures should only be done in a controlled environment, like a Docker container, or on networks where you are permitted to do so.
 
 ## Usage
 
