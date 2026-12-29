@@ -44,20 +44,28 @@ The screenshot says "UDP Header Length", but that field covers the header and th
 
 ## 4. Check it in Wireshark
 
-I saved 20 packets with `wrpcap()`, opened the file in Wireshark and compared it with my terminal output. The values matched. The capture is in [`captures/stage4.pcap`](captures/stage4.pcap).
+I saved 20 packets with `wrpcap()`, opened the file in Wireshark and compared it with my terminal output. The values matched. For example, here is the last packet in my terminal:
+
+![Last packet in the terminal](images/04-terminal-packet.png)
+
+Wireshark shows the same IP addresses and ports for packet 20:
+
+![The same packet in Wireshark](images/05-wireshark.png)
+
+The capture is in [`captures/stage4.pcap`](captures/stage4.pcap).
 
 ## 5. Detect a port scan
 
 The detector records which ports each IP address tries and prints an alert when one goes over 10. My first version had two problems:
 
-![Before the fix](images/04-before-fix.png)
+![Before the fix](images/06-before-fix.png)
 
 - **It accused the wrong machine.** `172.17.0.3` was scanning `172.17.0.2`, but both were flagged. The target replies to every closed port, and those replies looked like a scan. I fixed it by counting only connection attempts (SYN packets).
 - **It repeated the same alert.** I added a set of IPs that already triggered an alert, so each one is reported once.
 
 The same scan now gives one alert, for the right machine:
 
-![After the fix](images/05-after-fix.png)
+![After the fix](images/07-after-fix.png)
 
 ## Known limitations
 
