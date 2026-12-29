@@ -9,12 +9,41 @@ from scapy.all import *
 def packet_summary(pkt):
     print(pkt.summary())
 
-
 # stage 2: check packet layer, ports, and IPs 
+def packet_info_fields(pkt):
 
+    # if packet has IP layer, print its source and destination IPs
+    if IP in pkt:
+        print("INTERNET PROTOCOL (IP)")
+        print(f"Source IP Address: {pkt[IP].src}")
+        print(f"Destination IP Address:{pkt[IP].dst}")
+
+    # if packet has TCP layer, print the source and destination ports
+    if TCP in pkt:
+        print("TRANSMISSION CONTROL PROTOCOL (TCP)")
+        print(f"Source Port: {pkt[TCP].sport}")
+        print(f"Destination Port: {pkt[TCP].dport}")
+
+    # if packet has UDP layer, print its fields
+    if UDP in pkt:
+        print("USER DATAGRAM PROTOCOL (UDP)")
+        print(f"UDP Source Port: {pkt[UDP].sport}")
+        print(f"UDP Destination Port: {pkt[UDP].dport}")
+        print(f"UDP Header Length: {pkt[UDP].len}")
+        print(f"UDP Checksum: {pkt[UDP].chksum}")
+
+    #line of space in between each packet's info
+    print()
 
 # sniff() will take count (number of packets to sniff)
 # and prn (an action to call for each packet)
-net_capture = sniff(count=20, prn=packet_summary)
+# uncomment the lines below to check each stage
 
+# stage 1:
+#net_capture = sniff(count=20, prn=packet_summary)
 
+# stage 2:
+#net_capture = sniff(count=20, prn=packet_info_fields)
+
+# stage 3: filter stage 2's results by layer 
+#net_capture = sniff(count=4, filter='udp port 53', prn=packet_info_fields)
