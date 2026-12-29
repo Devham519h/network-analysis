@@ -71,7 +71,7 @@ The same scan now gives one alert, for the right machine:
 
 - A limit of 10 ports is a tradeoff: lower means more false positives, higher means missed scans
 - Port counts never reset, so a busy but harmless machine could eventually trigger an alert
-- Detects TCP scans over IPv4 only, and only those that use SYN packets
+- Only detects TCP scans that use SYN packets
 - Only sees traffic that reaches its own container
 
 ## Responsible use
