@@ -73,7 +73,3 @@ The same scan now gives one alert, for the right machine:
 - Port counts never reset, so a busy but harmless machine could eventually trigger an alert
 - Only detects TCP scans that use SYN packets
 - Only sees traffic that reaches its own container
-
-## Responsible use
-
-Only capture traffic on, or scan, systems you own or have permission to test.
