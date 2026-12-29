@@ -29,11 +29,34 @@ def packet_info_fields(pkt):
         print("USER DATAGRAM PROTOCOL (UDP)")
         print(f"UDP Source Port: {pkt[UDP].sport}")
         print(f"UDP Destination Port: {pkt[UDP].dport}")
-        print(f"UDP Header Length: {pkt[UDP].len}")
+        print(f"UDP Length: {pkt[UDP].len}")
         print(f"UDP Checksum: {pkt[UDP].chksum}")
 
     #line of space in between each packet's info
     print()
+
+# stage 5: detect a network scan
+# hold IP:ports tried (set) pairs inside a dictionary
+ports_by_ip = {}
+alerted_ips = set()
+
+def detect_scan(pkt):
+    if IP in pkt and TCP in pkt and pkt[TCP].flags == "S":
+        src = pkt[IP].src
+        port = pkt[TCP].dport
+
+        if src not in ports_by_ip:
+            ports_by_ip[src] = set()
+        ports_by_ip[src].add(port)
+
+        # detect if a network scan is possibly happening by setting an alert 
+        # if too many different ports are detected in the packets
+
+        if len(ports_by_ip[src]) > 10:
+            if src not in alerted_ips:
+                print(f"ALERT: possible port scan from {src}!")
+                alerted_ips.add(src)
+
 
 # sniff() will take count (number of packets to sniff)
 # and prn (an action to call for each packet)
@@ -47,3 +70,12 @@ def packet_info_fields(pkt):
 
 # stage 3: filter stage 2's results by layer 
 #net_capture = sniff(count=4, filter='udp port 53', prn=packet_info_fields)
+
+# stage 4: write the packet info to a .pcap file
+#net_capture = sniff(count=20, prn=packet_info_fields)
+#wrpcap("/captures/stage4.pcap", net_capture)
+
+# open the .pcap file from stage 4 in wireshark and compare contents to terminal output
+
+# stage 5: detect a network scan
+net_capture = sniff(filter="tcp", prn=detect_scan)
